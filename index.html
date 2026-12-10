@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Пульт Диёры</title>
+<style>
+/* Пульт Диёры @dka.kamdibiii v2.0 — копия пульта блога Азамата — строгий ЦУП по образцу пульта Formada: белый фон, чёрный текст, синий — ссылки и графики, красный — тревоги и важное. */
+:root{--bg:#f6f7f9;--panel:#ffffff;--panel2:#f0f2f5;--line:#e3e6ea;--ink:#111418;--mut:#5f6670;--acc:#1a56db;--red:#d92d20;--amber:#b54708;--green:#067647;
+--ig:#e1306c;--yt:#d92d20;--tg:#229ed9;--s1:#1a56db;--s2:#16a34a;--s3:#f59e0b;--s4:#e1306c;--s5:#7c3aed;--s6:#9aa1ab}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,.big{margin:0;line-height:1.15;font-weight:700}
+h1{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+h3{font-size:13px;color:var(--mut);font-weight:800;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,14px)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);z-index:20}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0 10px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:17px;white-space:nowrap}
+.logo i{width:28px;height:28px;border-radius:6px;background:var(--ink);display:grid;place-items:center;color:#fff;font-style:normal}
+.upd{color:var(--mut);font-size:13px;text-align:right}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--mut);font-weight:800;font-size:14px;padding:8px 13px;border-radius:10px;min-height:40px;display:flex;align-items:center;gap:6px}
+nav a:hover{background:var(--panel);color:var(--ink);text-decoration:none}
+nav a.on{background:var(--ink);color:#fff}
+nav a .b{background:var(--red);color:#fff;border-radius:9px;font-size:11px;padding:0 6px}
+nav a.on .b{background:#fff;color:var(--red)}
+main{padding:22px 0 60px}
+.page{display:none}.page.on{display:block;animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lead{color:var(--mut);margin:0 0 18px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:block;color:inherit}
+a.tile:hover{border-color:var(--acc);text-decoration:none}
+.tile.alarm{border-left:4px solid var(--red)}
+.tile .k{font-size:13px;color:var(--mut);font-weight:600}
+.tile .big{font-size:clamp(26px,3.2vw,36px);color:var(--ink);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.tile .sub{font-size:13px;color:var(--mut);margin-top:2px}
+.d{font-size:13px;font-weight:800}.up{color:var(--green)}.dn{color:var(--red)}.z{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.grid2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fig{position:relative;height:240px;touch-action:pan-y}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .hl{fill:color-mix(in srgb,var(--acc) 10%,transparent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;flex:none}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;max-width:320px;box-shadow:0 6px 24px #0002;display:none}
+#tip b{font-size:13px}#tip .tr{display:flex;justify-content:space-between;gap:14px}#tip .tr span:first-child{color:var(--mut)}
+#tip .t2{color:var(--mut);margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.hint{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--panel2);color:var(--mut);font-size:11px;font-weight:800;cursor:help;vertical-align:1px;margin-left:4px;text-transform:none;letter-spacing:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:12px;font-weight:800;white-space:nowrap}th[data-k]{cursor:pointer;user-select:none}th[data-k]:hover{color:var(--ink)}th.sorted{color:var(--acc)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.t{overflow-wrap:anywhere}
+tbody tr:hover{background:var(--panel2)}
+.scroll{overflow-x:auto}
+.rows .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px;align-items:start}
+.rows .r:last-child{border:0}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--acc)}
+.prog{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--ink)}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:9px;background:var(--panel2);color:var(--mut);white-space:nowrap}
+.pill.ok{background:#dcfae6;color:var(--green)}.pill.warn{background:#fef0c7;color:var(--amber)}.pill.bad{background:#fee4e2;color:var(--red)}.pill.blue{background:#e1effe;color:var(--acc)}
+.more{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;min-height:40px;width:100%}
+.more:hover{border-color:var(--acc);color:var(--acc)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer;min-height:36px}
+.seg button.on{border-color:var(--acc);color:var(--acc)}
+.note{color:var(--mut);font-size:13px;margin-top:8px}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:16px;padding:20px;font-size:17px;line-height:1.45}
+.verdict small{display:block;color:var(--mut);font-size:12px;font-weight:800;text-transform:uppercase;margin-bottom:6px}
+.li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}.li:last-child{border:0}
+.li .m{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:12px}
+.act{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:10px}
+.act .p{grid-row:span 2;font-weight:800;font-size:12px;border-radius:8px;padding:6px 9px;height:fit-content}
+.act .w{color:var(--mut);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.card.need{border-left:4px solid var(--red)}.card .t{font-weight:800}.card .meta{color:var(--mut);font-size:13px;margin:2px 0 8px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.day.today{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.day .dh{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:var(--mut);font-weight:800}
+.day .tt{font-weight:800;font-size:16px;line-height:1.3}
+.day .hook{font-size:14px;border-left:3px solid var(--line);padding-left:10px}
+.day .smp{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:13px}
+.day .smp b{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.steps{display:flex;gap:3px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--panel2)}.steps i.on{background:var(--ink)}.steps i.done{background:var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.code{font-weight:800;color:var(--red)}
+details.blk{border-bottom:1px dashed var(--line);padding:8px 0}details.blk:last-child{border:0}
+details.blk summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.blk summary::-webkit-details-marker{display:none}
+details.blk summary::after{content:'+';color:var(--mut);font-weight:800}details.blk[open] summary::after{content:'−'}
+details.blk ul{margin:8px 0 2px;padding-left:20px;font-size:14px}details.blk li{margin-bottom:4px}
+#gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+#gate form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;width:min(420px,100%);display:grid;gap:14px}
+#gate input[type=password]{font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#gate button{font-weight:800;font-size:16px;padding:12px;border-radius:10px;border:0;background:var(--ink);color:#fff;cursor:pointer;min-height:44px}
+#gate label{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#app{display:none}
+@media(max-width:900px){.grid2,.grid3,.grid2e{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .big{font-size:24px}.tile{padding:12px}
+  table{font-size:13px}th,td{padding:8px 3px}th{font-size:11px}.upd{font-size:11px}.top{padding:10px 0 6px}.verdict{font-size:15px}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div id="gate"><form id="f" autocomplete="on">
+  <div class="logo"><i>D</i>Пульт Диёры</div>
+  <div class="note" style="margin:0">Закрытая страница @dka.kamdibiii. Цифры зашифрованы — введи пароль.</div>
+  <input type="text" name="username" value="dka_hq" autocomplete="username" hidden>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Пароль" required>
+  <label><input id="rem" type="checkbox" checked> Запомнить на этом устройстве</label>
+  <button id="go">Открыть</button>
+  <div id="msg" class="note" role="status"></div>
+</form></div>
+
+<div id="app">
+<header><div class="wrap">
+  <div class="top"><div class="logo"><i>D</i>Пульт Диёры</div><div class="upd" id="upd"></div></div>
+  <nav id="nav"></nav>
+</div></header>
+<main class="wrap">
+  <section class="page" id="p-board">
+    <h1>Табло</h1><p class="lead">Главное сейчас. Нажми на плитку — откроется раздел. Наведи на <span class="hint">?</span> — объясню цифру.</p>
+    <div class="board" id="board"></div>
+    <div class="grid2">
+      <div class="panel"><h3>Цель</h3><div id="goal"></div></div>
+      <div class="panel"><h3>Мнение продюсера</h3><div id="boardVerdict"></div><a href="#analytics" class="note" style="display:inline-block">Подробно — в «Аналитике» →</a></div>
+    </div>
+    <div class="grid2e">
+      <div class="panel"><h3>Ближайшее</h3><div class="rows" id="boardNext"></div><a href="#ahead" class="note" style="display:inline-block">Вся неделя — во «Впереди» →</a></div>
+      <div class="panel"><h3>Что решить</h3><div class="rows" id="boardWait"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="p-analytics">
+    <h1>Аналитика</h1><p class="lead" id="anDate"></p>
+    <div class="verdict" id="anVerdict"></div>
+    <div class="grid2e">
+      <div class="panel"><h3>Что работает</h3><div id="anWorks"></div></div>
+      <div class="panel"><h3>Что не работает</h3><div id="anProblems"></div></div>
+    </div>
+    <h3 style="margin-top:22px">Что меняем — по важности</h3><div id="anChanges"></div>
+    <div class="panel scroll" style="margin-top:18px"><h3>Гипотезы <span class="hint" data-tip="Что проверяем и по какой цифре решаем. Статусы обновляю после пятничного разбора.">?</span></h3>
+      <table><thead><tr><th>Гипотеза</th><th class="hide-m">Как проверяем</th><th>Статус</th></tr></thead><tbody id="hyps"></tbody></table></div>
+    <div class="grid2e">
+      <div class="panel scroll"><h3>Периоды блога <span class="hint" data-tip="Свои Reels без коллабов. Медиана просмотров — по снимку страницы Reels. Досмотр и репосты появятся, когда её Instagram привяжем к портфолио Aura.">?</span></h3>
+        <table><thead><tr><th>Период</th><th class="n hide-m">Тем/нед</th><th class="n">Медиана просм.</th><th class="n hide-m">Досмотр</th><th class="n">Репост./1000</th></tr></thead><tbody id="periods"></tbody></table></div>
+      <div class="panel"><h3>Аккаунт за 30 дней</h3><div class="rows" id="acc30"></div></div>
+    </div>
+    <div class="panel" style="margin-top:14px"><h3>Ошибки сбора данных</h3><div class="rows" id="errs"></div></div>
+  </section>
+
+  <section class="page" id="p-reels">
+    <h1>Ролики</h1><p class="lead">Reels с метриками и оценкой. Нажми на заголовок колонки — отсортирую. Наведи на график — покажу ролики недели.</p>
+    <div class="grid2e" style="margin-top:0">
+      <div class="panel"><h3>Просмотры Reels по неделям выхода</h3><div class="fig" id="figWeeks"></div><div class="legend" id="weeksLeg"></div></div>
+      <div class="panel"><h3>Новые подписчики по неделям <span class="hint" data-tip="Чистый прирост по истории пульта (с 10.12): подписались минус отписались.">?</span></h3><div class="fig" id="figFollows"></div><div class="legend" id="follLeg"></div></div>
+    </div>
+    <div class="grid2e">
+      <div class="panel"><h3>Лучшие с ноября 2025 <span class="hint" data-tip="По просмотрам, одна — лучшая — версия каждой темы (как в аудите). Вторые версии того же ролика не считаем.">?</span></h3><div class="rows" id="best"></div></div>
+      <div class="panel"><h3>Худшие с ноября 2025</h3><div class="rows" id="worst"></div></div>
+    </div>
+    <div class="panel scroll" style="margin-top:14px"><h3>Все Reels</h3>
+      <div class="seg" id="reelSeg"></div>
+      <table><thead><tr><th data-k="date">Дата</th><th>Ролик</th><th class="n" data-k="views">Просм.</th><th class="n hide-m" data-k="reach">Охват</th><th class="n hide-m" data-k="saved">Сохр.</th><th class="n" data-k="s1k">Реп./1000 <span class="hint" data-tip="Репосты на 1 000 охвата. У апрельских хитов 34–46, у обычных роликов 0–5. Выше 13 — сильный.">?</span></th><th class="n hide-m" data-k="watch">Досмотр <span class="hint" data-tip="Средняя длительность просмотра; в скобках — доля длины ролика, если длина известна. У хитов 44%.">?</span></th><th>Оценка</th></tr></thead><tbody id="reels"></tbody></table>
+      <div id="reelsMore"></div>
+      <div class="note">Ролики — из Instagram API при каждом обновлении, просмотры — снимок страницы Reels (обновляю каждую пятницу). Охват, репосты и досмотр появятся после привязки её Instagram к портфолио Aura. Оценка: «сильный» — от 13 репостов на 1 000 охвата (медиана апреля), «средний» — от 4.</div></div>
+    <div class="panel scroll" style="margin-top:14px"><h3>YouTube за 90 дней</h3>
+      <table><thead><tr><th>Видео</th><th class="n" data-k="views">Просм.</th><th class="n" data-k="avg_pct">Ср. % просмотра</th><th class="n hide-m" data-k="minutes">Минут</th><th class="n" data-k="subs">Подписки</th></tr></thead><tbody id="yt"></tbody></table><div id="ytMore"></div>
+      <div class="note">YouTube Analytics API: просмотры за 90 дней, у Shorts — до 3 минут.</div></div>
+  </section>
+
+  <section class="page" id="p-ahead">
+    <h1>Впереди</h1><p class="lead" id="aheadLead"></p>
+    <h3>Пробные Reels</h3><div class="days" id="trials"></div>
+    <h3 style="margin-top:22px" id="weekTitle">Неделя</h3><div class="days" id="week"></div>
+    <div class="note">Статус: сценарий → снято → смонтировано → готово → вышло. «Снято» ставлю сам, когда файлы лежат в Работа/Бренд Диёры/Съёмка/ДД.ММ.</div>
+    <div class="panel" style="margin-top:18px"><h3>Ближайшая съёмка</h3><div id="shoot"></div></div>
+  </section>
+
+  <section class="page" id="p-radar">
+    <h1>Радар выбросов</h1><p class="lead" id="radarLead"></p>
+    <h3>Паттерны — что залетает сейчас</h3><div class="panel" id="patterns"></div>
+    <div class="panel" style="margin-top:14px"><h3>Местный угол</h3><div id="local"></div></div>
+    <div class="panel scroll" style="margin-top:14px"><h3>Топ выбросов ниши</h3>
+      <div class="seg" id="radarSeg"></div>
+      <table><thead><tr><th>Ролик</th><th class="n" data-k="views">Просм.</th><th class="n" data-k="x_med">× медианы <span class="hint" data-tip="Во сколько раз ролик набрал больше, чем обычный ролик этого аккаунта.">?</span></th><th class="n hide-m" data-k="x_subs">× подп.</th><th class="n hide-m" data-k="sec">Длина</th><th class="hide-m">Формат</th><th data-k="near">Нам</th></tr></thead><tbody id="radar"></tbody></table>
+      <div id="radarMore"></div>
+      <div class="note">«Нам» — насколько близко Диёре: ★★★ — берём как образец, ★ — только посмотреть. Новости и чужие ниши отсеяны.</div></div>
+  </section>
+
+  <section class="page" id="p-leads">
+    <h1>Заявки</h1><p class="lead">Разговоры о брендах из блога. Цель — 3–5 к 31.01.2027. Заявки вношу сам: кодовое слово, директ, «хочу так же».</p>
+    <div class="panel scroll"><table><thead><tr><th>Дата</th><th>Кто</th><th>Откуда</th><th>Статус</th></tr></thead><tbody id="leadsT"></tbody></table></div>
+    <div class="panel" style="margin-top:14px"><h3>Путь заявки</h3><div class="rows">
+      <div class="r"><span>Ролик «Почему дёшево» → кодовое слово ДОРОГО в комментарии</span><span class="pill">1</span></div>
+      <div class="r"><span>Автоответ → файл «12 референсов» → кнопка «Разбор вашего бренда»</span><span class="pill">2</span></div>
+      <div class="r"><span>Анкета → личка Диёры → созвон 15 минут → бриф Aura</span><span class="pill">3</span></div></div>
+      <div class="note">ChatPlace под ДОРОГО ещё не подключён — ждёт решения.</div></div>
+  </section>
+
+  <section class="page" id="p-bot">
+    <h1>Бот согласования</h1><p class="lead">То, что лежит в @az_blog_bot, на момент обновления пульта. Только просмотр: решения — кнопками в боте. Кнопки прямо из пульта — следующий шаг.</p>
+    <h3>Ждёт твоего решения</h3><div id="wait"></div>
+    <div class="grid2e">
+      <div class="panel"><h3>Одобрено — выйдет само</h3><div class="rows" id="appr"></div></div>
+      <div class="panel"><h3>Вышло</h3><div class="rows" id="pub"></div></div>
+    </div>
+    <div class="grid2e">
+      <div class="panel"><h3>Подготовлено, ещё не отправлено</h3><div class="rows" id="queued"></div></div>
+      <div class="panel"><h3>Не вышло, правки, отказ</h3><div class="rows" id="other"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="p-tg">
+    <h1>Telegram и лид-магниты</h1><p class="lead">Канал t.me/azamatislamgaliev и кодовые слова ChatPlace.</p>
+    <div class="board" id="tgBoard"></div>
+    <div class="grid2e">
+      <div class="panel"><h3>Просмотры постов канала</h3><div class="fig" id="figTg"></div><div class="note">Просмотры с открытой страницы канала. Наведи на столбик — покажу пост.</div></div>
+      <div class="panel scroll"><h3>Кодовые слова <span class="hint" data-tip="Написали — сколько людей оставили кодовое слово. Дошли — сколько получили файл в Telegram. Снимок ChatPlace, обновляет Claude.">?</span></h3>
+        <table><thead><tr><th>Слово</th><th class="n">Написали</th><th class="n">Дошли</th><th class="n">Конверсия</th></tr></thead><tbody id="cp"></tbody></table>
+        <div class="note" id="cpNote"></div><div class="rows" id="cpPlan" style="margin-top:8px"></div></div>
+    </div>
+    <div class="panel scroll" style="margin-top:14px"><h3>Посты</h3>
+      <table><thead><tr><th>Когда</th><th>Пост</th><th class="n">Просм.</th></tr></thead><tbody id="tgPosts"></tbody></table><div id="tgMore"></div></div>
+  </section>
+
+  <section class="page" id="p-aud">
+    <h1>Аудитория</h1><p class="lead">Instagram, кто подписан и кто взаимодействовал за месяц. Из аудита 09.12 (API).</p>
+    <div class="seg" id="audSeg"></div>
+    <div class="grid2e" style="margin-top:0">
+      <div class="panel"><h3>Города</h3><div class="rows" id="audCity"></div></div>
+      <div class="panel"><h3>Страны</h3><div class="rows" id="audCountry"></div></div>
+      <div class="panel"><h3>Возраст</h3><div class="rows" id="audAge"></div></div>
+      <div class="panel"><h3>Пол</h3><div class="rows" id="audGender"></div></div>
+    </div>
+    <div class="note">«Салар» — так Instagram обычно подписывает Ташкент. Подписчики — массовый Узбекистан 25–44; вовлечённые за месяц моложе, и Россия почти наравне с Узбекистаном.</div>
+  </section>
+</main>
+<div id="tip" role="tooltip"></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=x=>typeof x==='number'&&isFinite(x)?Math.round(x).toLocaleString('ru-RU').replace(/[, ]/g,' '):'—';
+const n1=x=>typeof x==='number'&&isFinite(x)?x.toLocaleString('ru-RU',{maximumFractionDigits:1}):'—';
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const PL={instagram:['Instagram','--ig']};
+const PAGES=[['board','Табло'],['analytics','Аналитика'],['reels','Ролики'],['ahead','Впереди'],['radar','Радар'],['leads','Заявки']];
+const DAYS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const dm=s=>s?`${s.slice(8,10)}.${s.slice(5,7)}`:'';
+const dmy=s=>s?`${s.slice(8,10)}.${s.slice(5,7)}.${s.slice(2,4)}`:'';
+const tdate=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tashkent'}));
+const todayIso=()=>{const t=tdate();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const dd=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
+const addDays=(s,k)=>new Date(Date.parse(s)+k*864e5).toISOString().slice(0,10);
+const monday=s=>{const d=new Date(s+'T00:00:00Z');const w=(d.getUTCDay()+6)%7;return addDays(s,-w)};
+
+async function unlock(pw){
+  const [k,d]=await Promise.all([fetch('key.enc.json',{cache:'no-store'}).then(r=>r.json()),fetch('data.enc.json',{cache:'no-store'}).then(r=>r.json())]);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(k.salt),iterations:k.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(k.iv)},ak,ub(k.ct));
+  const priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+  const raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,ub(d.wk));
+  const dk=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(d.iv)},dk,ub(d.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const delta=(a,b,suf='')=>{if(typeof a!=='number'||typeof b!=='number')return '<span class="d z">—</span>';const x=a-b;return `<span class="d ${x>0?'up':x<0?'dn':'z'}">${x>0?'+':''}${n(x)}${suf}</span>`};
+const hint=t=>`<span class="hint" data-tip="${esc(t)}">?</span>`;
+
+/* подсказка */
+const tip=$('tip');
+function showTip(html,ev){tip.innerHTML=html;tip.style.display='block';const r=tip.getBoundingClientRect();let x=ev.clientX+14,y=ev.clientY+14;
+  if(x+r.width>innerWidth-8)x=ev.clientX-r.width-14;if(x<8)x=8;if(y+r.height>innerHeight-8)y=ev.clientY-r.height-14;if(y<8)y=8;tip.style.left=x+'px';tip.style.top=y+'px'}
+const hideTip=()=>tip.style.display='none';
+addEventListener('scroll',hideTip,{passive:true});
+document.addEventListener('pointerover',ev=>{const h=ev.target.closest&&ev.target.closest('[data-tip]');if(h)showTip(esc(h.dataset.tip),ev)});
+document.addEventListener('pointerout',ev=>{const h=ev.target.closest&&ev.target.closest('[data-tip]');if(h)hideTip()});
+document.addEventListener('click',ev=>{const h=ev.target.closest&&ev.target.closest('.hint[data-tip]');if(h){ev.preventDefault();ev.stopPropagation();showTip(esc(h.dataset.tip),ev)}},true);
+
+/* график: столбики или линии, подсказка по точке */
+function chart(el,series,{bars=false,labels=[],tipFn=null,fmt=dm}={}){
+  let geo=null,sel=-1;
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;const pl=44,pr=8,pt=10,pb=22;const len=Math.max(1,labels.length);
+    const mx=Math.max(1,...labels.map((_,i)=>Math.max(0,...series.map(s=>s.v[i]||0))));
+    const bw=(W-pl-pr)/len;const x=i=>bars?pl+(i+.5)*bw:pl+(len===1?(W-pl-pr)/2:i*(W-pl-pr)/(len-1));const y=v=>pt+(H-pt-pb)*(1-v/mx);
+    const hw=bars?bw:Math.max(10,(W-pl-pr)/Math.max(1,len-1));
+    let g=sel>=0?`<rect class="hl" x="${x(sel)-hw/2}" y="${pt}" width="${hw}" height="${H-pt-pb}" rx="4"/>`:'';
+    for(let t=0;t<=3;t++){const v=mx*t/3,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="${col('--line')}"/><text x="${pl-6}" y="${yy+4}" fill="${col('--mut')}" font-size="11" text-anchor="end">${n(v)}</text>`}
+    const step=Math.max(1,Math.ceil(len/(W<520?5:9)));labels.forEach((l,i)=>{if((i%step===0&&len-1-i>=step/2)||i===len-1)g+=`<text x="${x(i)}" y="${H-5}" fill="${col('--mut')}" font-size="11" text-anchor="middle">${esc(fmt(l))}</text>`});
+    if(bars){labels.forEach((_,i)=>{series.forEach((s,si)=>{const v=s.v[i]||0;if(!v)return;const w=bw*.72/series.length;
+      g+=`<rect x="${pl+i*bw+bw*.14+si*w}" y="${y(v)}" width="${Math.max(1,w)}" height="${Math.max(0,H-pb-y(v))}" rx="2" fill="${col(s.c)}"/>`})})}
+    else series.forEach(s=>{const c=col(s.c);const pts=s.v.map((v,i)=>typeof v==='number'?`${x(i)},${y(v)}`:null).filter(Boolean);
+      if(pts.length>1)g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      s.v.forEach((v,i)=>{if(typeof v==='number')g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===sel?5:3.5}" fill="${c}"/>`})});
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;geo={pl,pr,W,len,bw};};
+  const idx=ev=>{const r=el.getBoundingClientRect(),px=ev.clientX-r.left;if(!geo)return -1;const {pl,pr,W,len,bw}=geo;
+    const i=bars?Math.floor((px-pl)/bw):Math.round((px-pl)/((W-pl-pr)/Math.max(1,len-1)));return i>=0&&i<len?i:-1};
+  el.onpointermove=ev=>{const i=idx(ev);if(i<0){hideTip();if(sel!==-1){sel=-1;draw()}return}if(i!==sel){sel=i;draw()}if(tipFn)showTip(tipFn(i),ev)};
+  el.onpointerleave=()=>{hideTip();sel=-1;draw()};
+  new ResizeObserver(draw).observe(el);draw();
+}
+const tipRows=(title,rows,extra='')=>`<b>${esc(title)}</b>`+rows.map(([k,v,c])=>`<div class="tr"><span>${c?`<span class="dot" style="background:var(${c})"></span>`:''}${esc(k)}</span><span>${v}</span></div>`).join('')+(extra?`<div class="t2">${extra}</div>`:'');
+
+/* сворачиваемый список */
+function list(el,arr,f,{limit=6,empty='пусто'}={}){
+  if(!arr.length){el.innerHTML=`<div class="note">${empty}</div>`;return}
+  let open=false;const paint=()=>{el.innerHTML=(open?arr:arr.slice(0,limit)).map(f).join('')+(arr.length>limit?`<button class="more">${open?'Свернуть':'Показать все ('+arr.length+')'}</button>`:'');
+    const b=el.querySelector('.more');if(b)b.onclick=()=>{open=!open;paint()}};paint();
+}
+/* таблица с сортировкой и «показать все» */
+function table(tbody,more,rows,rowFn,{key='date',desc=true,limit=12}={}){
+  const th=tbody.closest('table').querySelectorAll('th[data-k]');let k=key,dsc=desc,open=false;
+  const paint=()=>{const arr=rows.slice().sort((a,b)=>{const x=a[k],y=b[k];const c=(x==null)-(y==null)||(typeof x==='string'?String(x).localeCompare(String(y)):x-y);return (x==null||y==null)?c:(dsc?-c:c)});
+    tbody.innerHTML=(open?arr:arr.slice(0,limit)).map(rowFn).join('')||'<tr><td colspan="9" class="note">пусто</td></tr>';
+    th.forEach(h=>h.classList.toggle('sorted',h.dataset.k===k));
+    more.innerHTML=arr.length>limit?`<button class="more">${open?'Свернуть':'Показать все ('+arr.length+')'}</button>`:'';const b=more.querySelector('.more');if(b)b.onclick=()=>{open=!open;paint()}};
+  th.forEach(h=>h.onclick=()=>{if(k===h.dataset.k)dsc=!dsc;else{k=h.dataset.k;dsc=true}paint()});paint();
+  return rs=>{rows=rs;paint()};
+}
+function seg(el,opts,on,cb){let cur=on;const paint=()=>{el.innerHTML=opts.map(([k,t])=>`<button data-k="${k}" class="${k===cur?'on':''}">${esc(t)}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;paint();cb(cur)})};paint();cb(cur)}
+const barRows=(el,arr,{fmt=v=>n(v),tot=null,limit=8}={})=>{const T=tot??arr.reduce((a,[,v])=>a+v,0);const mx=Math.max(1,...arr.map(([,v])=>v));
+  list(el,arr,([k,v])=>`<div class="r"><span>${esc(k)}<div class="bar"><i style="width:${v/mx*100}%"></i></div></span><span class="n">${T?Math.round(v/T*100)+'%':''} <span class="note">${fmt(v)}</span></span></div>`,{limit})};
+
+/* вкладки */
+function route(){const h=(location.hash||'#board').slice(1);const p=PAGES.some(([k])=>k===h)?h:'board';
+  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  const cur=document.querySelector('#nav a.on');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  scrollTo(0,0);hideTip()}
+addEventListener('hashchange',route);
+
+const STEPS=['сценарий','снято','смонтировано','готово','вышло'];
+const STP={'сценарий':'','снято':'blue','смонтировано':'blue','готово':'warn','в боте':'warn','вышло':'ok','нет сценария':'bad'};
+const BOTST={'ждёт':['ждёт решения','bad'],'правки':['правки','warn'],'одобрено':['одобрено','warn'],'выходит':['выкладываю','warn'],'вышло':['вышло','ok'],'отказ':['не выходит',''],'ошибка':['ошибка','bad'],'в очереди':['не отправлено','']};
+const grade=r=>r.s1k==null?['нет данных','']:r.s1k>=13?['сильный','ok']:r.s1k>=4?['средний','warn']:['слабый','bad'];
+const CITY={'Salar':'Ташкент (Салар)','Bukhara':'Бухара','Kokan':'Коканд','Samarkand':'Самарканд','Urtaaul':'Уртааул (Ташкентская обл.)','Moscow':'Москва','Andijan':'Андижан','Qarshi':'Карши','Tashkent':'Ташкент','Namangan':'Наманган','Fergana':'Фергана','Chirchik':'Чирчик','Nukus':'Нукус','Da Nang':'Дананг','Lyubertsy':'Люберцы','Bishkek':'Бишкек','Almaty':'Алматы','Saint Petersburg':'Санкт-Петербург','Jizzakh':'Джизак','Navoiy':'Навои','Termez':'Термез','Margilan':'Маргилан','Urgench':'Ургенч','Angren':'Ангрен','Almalyk':'Алмалык','Gulistan':'Гулистан'};
+const CTRY={UZ:'Узбекистан',RU:'Россия',KZ:'Казахстан',US:'США',TJ:'Таджикистан',KG:'Киргизия',VN:'Вьетнам',KR:'Корея',CN:'Китай',CZ:'Чехия',TR:'Турция',DE:'Германия',AE:'ОАЭ',GB:'Великобритания',UA:'Украина',BY:'Беларусь'};
+const GEN={M:'Мужчины',F:'Женщины',U:'Не указан'};
+
+function render(D){
+  const T=todayIso();
+  $('upd').innerHTML='Обновлено<br>'+esc(dm(D.updated)+' '+D.updated.slice(11));
+  const F=D.followers||{},H=D.followers_history||[],A=D.audit||{},OP=D.opinions||{},B=(D.bot||[]).filter(b=>!b.dry),W=D.week||{items:[]};
+  const at=(d,k)=>{const r=H.filter(h=>h.date<=d&&typeof h[k]==='number');return r.length?r[r.length-1]:null};
+  const prevDay=k=>{const r=H.filter(h=>h.date<T&&typeof h[k]==='number');return r.length?r[r.length-1]:null};
+  const back=(k,days)=>{const r=H.filter(h=>h.date<=addDays(T,-days)&&typeof h[k]==='number');return r.length?r[r.length-1]:null};
+
+  /* reels: аудит + живые */
+  const map=new Map();(A.reels||[]).forEach(r=>map.set(r.link,{...r}));
+  (D.ig||[]).forEach(r=>{const o=map.get(r.link)||{};map.set(r.link,{...o,...r,sec:o.sec,topic:o.topic||r.topic})});
+  const reels=[...map.values()].map(r=>{const s1k=r.reach?r.shares/r.reach*1000:null;const wp=r.sec&&r.avg_watch_s?r.avg_watch_s/r.sec*100:(r.watch_pct??null);
+    return {...r,s1k,watch:r.avg_watch_s??null,wp}}).filter(r=>r.date);
+  const lastReel=reels.reduce((a,r)=>r.date>a?r.date:a,'');const noReels=lastReel?dd(T,lastReel):null;
+  const wait=B.filter(b=>['ждёт','правки'].includes(b.status));
+  const appr=B.filter(b=>['одобрено','выходит'].includes(b.status)).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+
+  $('nav').innerHTML=PAGES.map(([k,t])=>{const b=k==='bot'?wait.length:0;return `<a href="#${k}" data-p="${k}">${t}${b?`<span class="b">${b}</span>`:''}</a>`}).join('');
+  route();
+
+  /* ---------- Табло ---------- */
+  const igNow=F.instagram;const a30=A.follows_unfollows_30d||{};
+  const fTile=k=>{const p=prevDay(k),w=back(k,7),m=back(k,30);
+    const parts=[`${delta(F[k],p&&p[k])} за день`,`${delta(F[k],w&&w[k])} за неделю`];
+    let m30=m?delta(F[k],m[k]):(k==='instagram'&&a30.FOLLOWER!=null?`<span class="d dn" data-tip="История пульта короче 30 дней — цифра из аудита 09.12: +${a30.FOLLOWER} подписались, −${a30.NON_FOLLOWER} отписались.">${a30.FOLLOWER-a30.NON_FOLLOWER>0?'+':''}${a30.FOLLOWER-a30.NON_FOLLOWER}*</span>`:'<span class="d z">—</span>');
+    parts.push(`${m30} за 30 дней`);
+    return `<a class="tile" href="#${k==='telegram'?'tg':'reels'}"><div class="k"><span class="dot" style="background:var(${PL[k][1]})"></span>${PL[k][0]}</div><div class="big">${n(F[k])}</div><div class="sub">${parts.join(' · ')}</div></a>`};
+  const nextOut=appr[0];
+  $('board').innerHTML=['instagram'].map(fTile).join('')+
+    `<a class="tile ${noReels>3?'alarm':''}" href="#reels"><div class="k">Дней без Reels ${hint('Сколько дней прошло с последнего Reels в ленте. Правило плана — пауз дольше 3 дней не бывает.')}</div><div class="big" style="${noReels>3?'color:var(--red)':''}">${n(noReels)}</div><div class="sub">последний ${esc(dm(lastReel))}${nextOut?` · следующий ${esc(dm(nextOut.at))} ${esc((nextOut.at||'').slice(11))}`:''}</div></a>`+
+    `<a class="tile" href="#leads"><div class="k">Заявки из блога ${hint('Разговоры о брендах, которые пришли из блога: кодовое слово, директ, «хочу так же». Цель — 3–5 к 31.01.2027.')}</div><div class="big">${n((D.leads||[]).length)}</div><div class="sub">цель 3–5 к 31.01.2027</div></a>`+
+    `<a class="tile" href="#reels"><div class="k">Reels за 7 дней</div><div class="big">${n(reels.filter(r=>r.date>addDays(T,-7)).length)}</div><div class="sub">по плану 4–5 в неделю</div></a>`;
+
+  /* цель */
+  const goals=(D.goals||[]).filter(g=>g.instagram&&g.date>=T).sort((a,b)=>a.date.localeCompare(b.date));
+  const ig7=back('instagram',7);const pace7=ig7&&typeof igNow==='number'?(igNow-ig7.instagram)/Math.max(1,dd(T,ig7.date)):null;
+  const pace=pace7!=null&&dd(T,ig7.date)>=3?pace7:(a30.FOLLOWER!=null?(a30.FOLLOWER-a30.NON_FOLLOWER)/30:null);
+  const START=7483;
+  $('goal').innerHTML=goals.length&&typeof igNow==='number'?goals.map((g,i)=>{const left=g.instagram-igNow,days=Math.max(1,dd(g.date,T));const need=left/days;
+    const pct=Math.max(0,Math.min(100,igNow/g.instagram*100));
+    return `<div style="${i?'margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)':''}"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${n(g.instagram)} в Instagram к ${esc(dmy(g.date))}</b><span class="note" style="margin:0">${n(days)} дн. осталось</span></div>
+      <div class="prog"><i style="width:${pct}%"></i></div>
+      <div class="rows"><div class="r"><span>Сейчас ${n(igNow)} — ${Math.round(pct)}% пути. Осталось</span><b>${n(left)}</b></div>
+      <div class="r"><span>Нужно в день ${hint('Сколько подписчиков в день нужно до даты цели.')}</span><b class="${need>50?'dn':''}" style="${need>50?'color:var(--red)':''}">+${n(Math.ceil(need))}</b></div>
+      <div class="r"><span>Темп сейчас ${hint(pace7!=null&&dd(T,ig7.date)>=3?'По истории пульта за последние дни.':'История пульта копится с 10.12. Как наберётся 3 дня — посчитаю темп.')}</span><b style="color:${pace<0?'var(--red)':'inherit'}">${pace==null?'—':(pace>0?'+':'')+n1(pace)} в день</b></div></div></div>`}).join('')
+    +`<div class="note">Прогноз плана v1.1: 31.12 — 7 600–7 900 по плану, 8 000–8 500 с коллабами, 9 000+ с залётом. 31.03.2027 — 9 000–15 000.</div>`:'<div class="note">целей нет в blog.json</div>';
+  $('boardVerdict').innerHTML=OP.verdict?`<p style="margin:0">${esc(OP.verdict)}</p><div class="note">мнение на ${esc(dm(OP.date))}</div>`:'<div class="note">мнения ещё не написаны</div>';
+  const upcoming=[...(D.trials||[]).filter(t=>t.at&&t.at.slice(0,10)>=T&&t.status!=='вышло').map(t=>({d:t.at,t:'Пробный Reels: '+t.name,s:t.status})),
+    ...(W.items||[]).filter(i=>i.date>=T).map(i=>({d:i.date+(i.time?' '+i.time:''),t:(i.kind!=='Reels'?i.kind+': ':'')+i.title,s:i.status}))].sort((a,b)=>a.d.localeCompare(b.d));
+  if(W.shoot&&W.shoot.date>=T)upcoming.push({d:W.shoot.date+' 10:00',t:'Съёмка: '+W.shoot.head,s:'съёмка'});upcoming.sort((a,b)=>a.d.localeCompare(b.d));
+  list($('boardNext'),upcoming,u=>`<div class="r"><span><b>${esc(DAYS[new Date(u.d.slice(0,10)+'T00:00:00Z').getUTCDay()])} ${esc(dm(u.d))}</b>${u.d.length>10?' '+esc(u.d.slice(11)):''} · ${esc(u.t)}</span><span class="pill ${STP[u.s]??(BOTST[u.s]||['',''])[1]}">${esc((BOTST[u.s]||[u.s])[0])}</span></div>`,{limit:5,empty:'ничего не запланировано'});
+  list($('boardWait'),D.decisions||[],x=>`<div class="r"><span>${esc(x)}</span><span class="pill warn">ждёт</span></div>`,{limit:5,empty:'ничего не ждёт'});
+
+  /* ---------- Аналитика ---------- */
+  $('anDate').textContent=OP.date?`Мнение ИИ-продюсера на ${dmy(OP.date)}. Обновляю после каждого пятничного разбора и по новым данным.`:'';
+  $('anVerdict').innerHTML='<small>Главное</small>'+esc(OP.verdict||'Мнения ещё не написаны.');
+  $('anWorks').innerHTML=(OP.works||[]).map(x=>`<div class="li"><span class="m" style="background:#dcfae6;color:var(--green)">✓</span><span>${esc(x)}</span></div>`).join('');
+  $('anProblems').innerHTML=(OP.problems||[]).map(x=>`<div class="li"><span class="m" style="background:#fee4e2;color:var(--red)">!</span><span>${esc(x)}</span></div>`).join('');
+  const PC={1:['#d92d20','#fff','Главное'],2:['#fef0c7','#b54708','Важно'],3:['#f0f2f5','#5f6670','Правило']};
+  $('anChanges').innerHTML=(OP.changes||[]).slice().sort((a,b)=>a.priority-b.priority).map(a=>{const [bg,fg,t]=PC[a.priority]||PC[3];return `<div class="act"><span class="p" style="background:${bg};color:${fg}">${t}</span><b>${esc(a.what)}</b><span class="w">Почему: ${esc(a.why)}</span></div>`}).join('');
+  const HS={'проверяем':'warn','ждёт':'','подтвердилась':'ok','не подтвердилась':'bad'};
+  $('hyps').innerHTML=(OP.hypotheses||[]).map(h=>`<tr><td class="t"><b>${esc(h.what)}</b>${h.result?`<div class="note" style="margin-top:2px">${esc(h.result)}</div>`:''}</td><td class="hide-m t">${esc(h.metric||'—')}</td><td><span class="pill ${HS[h.status]??''}">${esc(h.status)}</span></td></tr>`).join('');
+  $('periods').innerHTML=Object.entries(A.periods||{}).map(([k,p])=>`<tr><td class="t">${esc(k.replace(/^\d+\s+/,''))}<div class="note" style="margin:0">${esc(dmy(p.first))}–${esc(dmy(p.last))}</div></td><td class="n hide-m">${n1(p.per_week)}</td><td class="n">${n(p.median_views)}</td><td class="n hide-m">${p.median_watch_pct==null?'—':p.median_watch_pct+'%'}</td><td class="n"><b style="${p.median_shares_1k>=13?'color:var(--green)':''}">${n1(p.median_shares_1k)}</b></td></tr>`).join('');
+  const a3=A.account_30d||{},rf=A.reach_30d_by_follow||{};
+  $('acc30').innerHTML=[['Охват, человек',n(a3.reach)],['Из них не подписаны',rf.NON_FOLLOWER&&a3.reach?Math.round(rf.NON_FOLLOWER/(rf.NON_FOLLOWER+rf.FOLLOWER)*100)+'%':'—'],['Просмотры',n(a3.views)],['Открыли профиль',n(a3.profile_views)],
+    ['Подписались',`<span class="d up">+${n(a30.FOLLOWER)}</span>`],['Отписались',`<span class="d dn">−${n(a30.NON_FOLLOWER)}</span>`],['Итог',delta((a30.FOLLOWER||0)-(a30.NON_FOLLOWER||0),0)],['Подписка из профиля',a3.profile_views?n1(a30.FOLLOWER/a3.profile_views*100)+'%':'—']]
+    .map(([k,v])=>`<div class="r"><span>${k}</span><span>${v}</span></div>`).join('');
+  if(a3.reach==null){$('acc30').closest('.panel').style.display='none'}
+  list($('errs'),D.errors||[],e=>`<div class="r"><span>${esc(e)}</span><span class="pill warn">!</span></div>`,{empty:'ошибок нет — все источники ответили'});
+
+  /* ---------- Ролики ---------- */
+  const since25=reels.filter(r=>r.date>='2025-11-01');
+  const wk={};since25.forEach(r=>{const m=monday(r.date);(wk[m]=wk[m]||[]).push(r)});
+  const weeks=[];for(let m=monday('2025-11-03');m<=monday(T);m=addDays(m,7))weeks.push(m);
+  chart($('figWeeks'),[{c:'--ig',v:weeks.map(m=>(wk[m]||[]).reduce((a,r)=>a+(r.views||0),0))}],{bars:true,labels:weeks,
+    tipFn:i=>{const rs=(wk[weeks[i]]||[]).slice().sort((a,b)=>(b.views||0)-(a.views||0));return tipRows('Неделя с '+dmy(weeks[i]),[['Reels',n(rs.length)],['Просмотров',n(rs.reduce((a,r)=>a+(r.views||0),0))]],rs.length?rs.slice(0,4).map(r=>`${esc((r.topic||'').slice(0,44))} — ${n(r.views)}`).join('<br>'):'роликов не было')}});
+  $('weeksLeg').innerHTML='<span>с ноября 2025 · просмотры за всё время роликов, вышедших на этой неделе</span>';
+  const fw={};(A.weekly_follows_survivors||[]).forEach(([d,v])=>fw[d]=(fw[d]||0)+v);Object.entries(A.follower_count_daily_api||{}).forEach(([d,v])=>{const m=monday(d);fw[m]=(fw[m]||0)+v});
+  const fweeks=weeks.filter(m=>m>='2025-11-03');
+  chart($('figFollows'),[{c:'--s1',v:fweeks.map(m=>fw[m]??null)}],{bars:true,labels:fweeks,
+    tipFn:i=>tipRows('Неделя с '+dmy(fweeks[i]),[['Подписались',fw[fweeks[i]]==null?'нет данных':n(fw[fweeks[i]])]],(wk[fweeks[i]]||[]).length?'Вышло: '+(wk[fweeks[i]]||[]).slice(0,3).map(r=>esc((r.topic||'').slice(0,36))).join('<br>'):'')});
+  $('follLeg').innerHTML='<span>история пульта с 10.12.2026</span>';
+  const TID=new Set(A.topic_ids||[]),AID=new Set((A.reels||[]).map(r=>r.id));
+  const top=since25.filter(r=>TID.has(r.id)||!AID.has(r.id)).sort((a,b)=>(b.views||0)-(a.views||0));
+  const rr=r=>`<div class="r"><span><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc((r.topic||'ролик').slice(0,70))}</a><div class="note" style="margin:0">${esc(dmy(r.date))} · репост./1000 ${n1(r.s1k)} · досмотр ${r.wp!=null?Math.round(r.wp)+'%':n1(r.watch)+' с'}</div></span><b>${n(r.views)}</b></div>`;
+  list($('best'),top.slice(0,10),rr,{limit:5});list($('worst'),top.slice(-10).reverse(),rr,{limit:5});
+  const rowR=r=>{const [g,c]=grade(r);return `<tr><td>${esc(dmy(r.date))}</td><td class="t"><a href="${esc(r.link)}" target="_blank" rel="noopener">${esc((r.topic||'ролик').slice(0,64))}</a></td><td class="n">${n(r.views)}</td><td class="n hide-m">${n(r.reach)}</td><td class="n hide-m">${n(r.saved)}</td><td class="n">${n1(r.s1k)}</td><td class="n hide-m">${r.watch!=null?n1(r.watch)+' с':'—'}${r.wp!=null?` <span class="note">(${Math.round(r.wp)}%)</span>`:''}</td><td><span class="pill ${c}">${g}</span></td></tr>`};
+  const setR=table($('reels'),$('reelsMore'),since25,rowR,{key:'date'});
+  seg($('reelSeg'),[['nov','С ноября 2025'],['apr','Образы (июнь–14.11)'],['fall','Маркетинг-блог (с 15.11)'],['all','Все']],'nov',k=>setR(k==='all'?reels:k==='apr'?reels.filter(r=>r.date>='2026-06-01'&&r.date<='2026-11-14'):k==='fall'?reels.filter(r=>r.date>='2026-10-25'):since25));
+  const YV=(D.youtube&&D.youtube.videos)||[];
+  table($('yt'),$('ytMore'),YV,v=>`<tr><td class="t"><a href="https://youtu.be/${esc(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a> <span class="pill">${v.short?'Shorts':'видео'}</span><div class="note" style="margin:0">${esc(dmy(v.date))}</div></td><td class="n">${n(v.views)}</td><td class="n">${n1(v.avg_pct)}%</td><td class="n hide-m">${n(v.minutes)}</td><td class="n">${n(v.subs)}</td></tr>`,{key:'views',limit:8});
+
+  /* ---------- Впереди ---------- */
+  const it=W.items||[];
+  $('aheadLead').textContent=`${W.title||'Неделя'}: ${it.filter(i=>i.kind==='Reels').length} Reels, пробный и YouTube. У каждого ролика — образец, по которому делаем, и почему он.`;
+  $('trials').innerHTML=(D.trials||[]).map(t=>{const [st,c]=BOTST[t.status]||[t.status,''];const d=t.at?t.at.slice(0,10):'';
+    return `<div class="day ${d===T?'today':''}"><div class="dh"><span>${d?esc(DAYS[new Date(d+'T00:00:00Z').getUTCDay()]+' '+dm(d))+' · '+esc(t.at.slice(11)):'дата не назначена'}</span><span class="pill ${c}">${esc(st)}</span></div>
+      <div class="tt">${esc(t.name)}</div><div class="hook">${esc(t.caption)}</div><div class="note" style="margin:0">Пробный: видят только неподписчики. Файл: ${esc(t.video)}</div></div>`}).join('')||'<div class="note">нет</div>';
+  $('weekTitle').textContent=W.title||'Неделя';
+  $('week').innerHTML=it.map(i=>{const si=STEPS.indexOf(i.status);const s=i.sample||{};
+    return `<div class="day ${i.date===T?'today':''}"><div class="dh"><span>${esc(i.day)} ${esc(dm(i.date))}${i.time?' · '+esc(i.time):''} · ${esc(i.kind)}</span><span class="pill ${STP[i.status]??''}">${esc(i.status)}</span></div>
+      <div class="steps" title="${esc(STEPS.join(' → '))}">${STEPS.map((_,k)=>`<i class="${k<=si?(i.status==='вышло'?'done':'on'):''}"></i>`).join('')}</div>
+      <div class="tt">${esc(i.title)}</div>
+      <div class="tags">${i.rubric?`<span class="pill blue">${esc(i.rubric)}</span>`:''}${i.dur?`<span class="pill">≈ ${esc(i.dur)} с</span>`:''}${i.code?`<span class="pill bad">слово ${esc(i.code)}</span>`:(i.kind==='Reels'?'<span class="pill">без кодового слова</span>':'')}</div>
+      ${i.hook?`<div class="hook"><span class="note" style="margin:0">Хук:</span> ${esc(i.hook)}</div>`:''}
+      <div class="smp"><b>Образец и почему</b>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.who)}</a>`:esc(s.who||'—')}${s.stat?` <span class="note">· ${esc(s.stat)}</span>`:''}<div style="margin-top:4px">${esc(s.why||'')}</div></div>
+      <div class="note" style="margin:0">${esc(i.script||'')}</div></div>`}).join('');
+  const S=W.shoot;
+  if(S){const days=dd(S.date,T);
+    $('shoot').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><b style="font-size:17px">${esc(S.head)}</b><span class="pill ${days<=1&&days>=0?'bad':S.files?'ok':''}">${S.files?'снято, файлов: '+n(S.files):days>0?'через '+n(days)+' дн.':days===0?'сегодня':'файлов ещё нет'}</span></div>
+      <p class="note">${esc(S.intro)}</p>
+      <div class="grid2e" style="margin-top:6px"><div><h3>Расписание</h3>${S.blocks.map(b=>`<details class="blk"><summary><span>${esc(b.title)}</span></summary>${b.tasks.length?`<ul>${b.tasks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${b.n>b.tasks.length?`<div class="note">и ещё ${b.n-b.tasks.length} — в листе съёмки</div>`:''}`:'<div class="note">без пунктов</div>'}</details>`).join('')}</div>
+      <div><h3>Одежда</h3><div class="rows">${S.wear.map(w=>`<div class="r"><span><b>${esc(w.who)}</b><br>${esc(w.what)}</span><span></span></div>`).join('')}</div>
+      <h3 style="margin-top:14px">Реквизит</h3><ul style="margin:0;padding-left:20px;font-size:14px">${S.props.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>
+      <div class="note">Полный лист: Работа/Бренд Диёры/Сценарии/${esc(W.folder)}/${esc(S.file)}</div>`}
+  else $('shoot').innerHTML='<div class="note">листа съёмки пока нет</div>';
+
+  /* ---------- Радар ---------- */
+  const R=D.radar;
+  if(R){$('radarLead').innerHTML=`Окно ${esc(R.window)} · ${n(+R.reels)} Reels у ${esc(R.accounts)} аккаунтов ниши · выбросов ${n(R.outliers)}. Выброс — ролик набрал в 3+ раза больше медианы аккаунта или больше, чем вдвое, подписчиков. Источник: ${esc(R.folder)}.`;
+    $('patterns').innerHTML=R.patterns.map(p=>`<details class="blk"><summary><span>${p.n}. ${esc(p.title)}</span></summary><p style="margin:8px 0">${esc(p.desc)}</p><ul>${p.examples.map(e=>`<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.acc||'ролик')}</a> — ${esc(e.text)}</li>`).join('')}</ul></details>`).join('');
+    $('local').innerHTML=`<p style="margin:0">${esc(R.local)}</p>`;
+    const rowX=r=>`<tr><td class="t"><a href="${esc(r.url)}" target="_blank" rel="noopener">@${esc(r.acc)}</a> <span class="note">${esc(dm(r.date))}</span><div style="font-size:13px">${esc(r.theme)}</div><div class="note" style="margin:0">«${esc((r.first||'').slice(0,110))}»</div></td><td class="n">${n(r.views)}</td><td class="n"><b>×${n1(r.x_med)}</b></td><td class="n hide-m">×${n1(r.x_subs)}</td><td class="n hide-m">${n(r.sec)} с</td><td class="hide-m t" style="font-size:13px">${esc(r.format)}</td><td style="white-space:nowrap">${'★'.repeat(r.near||0)}</td></tr>`;
+    const setX=table($('radar'),$('radarMore'),R.top,rowX,{key:'x_med',limit:15});
+    seg($('radarSeg'),[['all','Все 40'],['3','★★★ — образцы для нас'],['big','≥ 500 тыс. просмотров']],'all',k=>setX(k==='3'?R.top.filter(r=>r.near===3):k==='big'?R.top.filter(r=>r.views>=5e5):R.top));
+  } else $('radarLead').textContent='радара нет';
+
+  $('leadsT').innerHTML=(D.leads||[]).map(l=>`<tr><td>${esc(dmy(l.date||''))}</td><td class="t">${esc(l.who||'')}</td><td class="t">${esc(l.source||'')}</td><td><span class="pill">${esc(l.status||'')}</span></td></tr>`).join('')||'<tr><td colspan="4" class="note">заявок пока нет — первая неделя по плану стартует 14.12</td></tr>';
+
+  /* ---------- Бот ---------- */
+  const TG={ig_reel:'Reels',ig_story:'сторис',yt:'YouTube',yt_short:'Shorts',tg:'Telegram'};
+  const tgt=b=>(b.targets||[]).map(t=>TG[t]||t).join(', ')+(b.trial?' · пробный':'');
+  $('wait').innerHTML=wait.length?wait.map(b=>`<div class="card need"><div class="t">${esc(b.title)}</div><div class="meta">${esc(tgt(b))} · прислано ${esc(dm(b.sent))} ${esc((b.sent||'').slice(11))}${b.at?' · выход '+esc(dm(b.at)+' '+b.at.slice(11)):''}</div>${b.note?`<div class="note" style="margin:0">${esc(b.note)}</div>`:''}${(b.edits||[]).map(e=>`<div class="note">✏️ ${esc(e)}</div>`).join('')}</div>`).join(''):'<div class="card"><div class="t">✓ Ничего не ждёт</div><div class="meta">Все карточки разобраны.</div></div>';
+  list($('appr'),appr,b=>`<div class="r"><span>${esc(b.title)}<div class="note" style="margin:0">${esc(tgt(b))}</div></span><span class="pill warn">${b.at?esc(DAYS[new Date(b.at.slice(0,10)+'T00:00:00Z').getUTCDay()]+' '+dm(b.at)+' '+b.at.slice(11)):'сразу'}</span></div>`,{empty:'очередь пуста'});
+  list($('pub'),B.filter(b=>b.status==='вышло').sort((a,b)=>String(b.updated).localeCompare(String(a.updated))),b=>{const L=Object.entries(b.links||{}).map(([k,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(TG[k]||k)}</a>`).join(' · ');return `<div class="r"><span>${esc(b.title)}${L?'<br><small>'+L+'</small>':''}</span><span class="pill ok">${esc(dm(b.updated||b.at))}</span></div>`},{empty:'пока ничего не вышло через бот'});
+  list($('queued'),B.filter(b=>b.status==='в очереди'),b=>`<div class="r"><span>${esc(b.title)}</span><span class="pill">${esc(b.at?dm(b.at):'—')}</span></div>`,{empty:'всё отправлено в бот'});
+  list($('other'),B.filter(b=>['отказ','ошибка'].includes(b.status)),b=>`<div class="r"><span>${esc(b.title)}${b.error?`<div class="note" style="margin:0">${esc(b.error)}</div>`:''}</span><span class="pill ${(BOTST[b.status]||['',''])[1]}">${esc((BOTST[b.status]||[b.status])[0])}</span></div>`,{empty:'нет'});
+
+  /* ---------- Telegram ---------- */
+  const P=(D.telegram||[]).slice();const CP=D.chatplace||{};
+  const pd=prevDay('telegram'),pw=back('telegram',7);const p30=P.filter(p=>p.date.slice(0,10)>=addDays(T,-30));
+  const totCP=(CP.words||[]).reduce((a,w)=>a+w.wrote,0),finCP=(CP.words||[]).reduce((a,w)=>a+w.finished,0);
+  $('tgBoard').innerHTML=[[`Подписчики канала`,n(F.telegram),`${delta(F.telegram,pd&&pd.telegram)} за день · ${delta(F.telegram,pw&&pw.telegram)} за неделю`],
+    ['Постов за 30 дней',n(p30.length),`<span class="d z">последний ${esc(dm((P[P.length-1]||{}).date))}</span>`],
+    ['Средние просмотры поста',n(P.length?P.reduce((a,p)=>a+p.views,0)/P.length:null),`<span class="d z">по ${n(P.length)} последним</span>`],
+    ['Кодовые слова: дошли до файла',n(finCP),`<span class="d z">из ${n(totCP)} написавших, снимок ${esc(dm(CP.date))}</span>`]]
+    .map(([k,b,s])=>`<div class="tile"><div class="k">${k}</div><div class="big">${b}</div><div class="sub">${s}</div></div>`).join('');
+  chart($('figTg'),[{c:'--tg',v:P.map(p=>p.views)}],{bars:true,labels:P.map(p=>p.date.slice(0,10)),tipFn:i=>tipRows(dmy(P[i].date)+' '+P[i].date.slice(11,16),[['Просмотров',n(P[i].views)]],esc(P[i].text||'пост без текста (фото, файл или кружок)'))});
+  const cmx=Math.max(1,...(CP.words||[]).map(w=>w.wrote));
+  $('cp').innerHTML=(CP.words||[]).map(w=>`<tr><td><b>${esc(w.word)}</b><div class="note" style="margin:0">${esc(w.magnet)}</div><div class="bar"><i style="width:${w.wrote/cmx*100}%"></i></div></td><td class="n">${n(w.wrote)}</td><td class="n">${n(w.finished)}</td><td class="n">${w.wrote?Math.round(w.finished/w.wrote*100)+'%':'—'}</td></tr>`).join('');
+  $('cpNote').textContent=`Снимок на ${dmy(CP.date)} — обновляет Claude (ChatPlace из скрипта пока недоступен).`;
+  $('cpPlan').innerHTML=(CP.planned||[]).length?'<h3 style="margin:6px 0 0">Скоро</h3>'+(CP.planned||[]).map(w=>`<div class="r"><span><b>${esc(w.word)}</b> — ${esc(w.magnet)}</span><span class="pill">${esc(w.when)}</span></div>`).join(''):'';
+  table($('tgPosts'),$('tgMore'),P.map(p=>({...p,date:p.date})),p=>`<tr><td style="white-space:nowrap">${esc(dmy(p.date))}</td><td class="t"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.text||'пост без текста')}</a></td><td class="n">${n(p.views)}</td></tr>`,{key:'date',limit:10});
+
+  /* ---------- Аудитория ---------- */
+  const DG=A.demographics||{};
+  const city=c=>{const k=c.split(',')[0].trim();return CITY[k]||k};
+  const merge=arr=>{const m={};(arr||[]).forEach(([k,v])=>{m[k]=(m[k]||0)+v});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  seg($('audSeg'),[['demo','Подписчики'],['engaged','Вовлечённые за месяц']],'demo',k=>{
+    const ct=merge((DG[k+'_city']||[]).map(([c,v])=>[city(c),v]));const ctTot=(DG[k+'_city']||[]).reduce((a,[,v])=>a+v,0);
+    barRows($('audCity'),ct,{tot:ctTot});
+    barRows($('audCountry'),merge((DG[k+'_country']||[]).map(([c,v])=>[CTRY[c]||c,v])));
+    barRows($('audAge'),(DG[k+'_age']||[]).slice().sort((a,b)=>a[0].localeCompare(b[0])),{limit:10});
+    barRows($('audGender'),(DG[k+'_gender']||[]).map(([g,v])=>[GEN[g]||g,v]));
+  });
+}
+
+const go=async pw=>{$('msg').textContent='Открываю…';try{const D=await unlock(pw);if($('rem').checked){try{localStorage.setItem('dkahq',pw)}catch(e){}}
+  $('gate').style.display='none';$('app').style.display='block';render(D)}
+  catch(e){console.error(e);$('msg').textContent='Пароль не подошёл или данные ещё не выложены.';try{localStorage.removeItem('dkahq')}catch(_){}}};
+$('f').addEventListener('submit',e=>{e.preventDefault();go($('pw').value.trim())});
+let saved=null;try{saved=localStorage.getItem('dkahq')}catch(e){}
+if(saved)go(saved);
+}
+</script>
+</body>
+</html>
